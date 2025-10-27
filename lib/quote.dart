@@ -14,12 +14,24 @@ class _QuotePageState extends State<QuotePage> {
     '"Success is the sum of small efforts repeated day-in and day-out."\n- Robert Collier',
   ];
 
-  
   void _editQuote(int index) {
-   
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('Quote can\'t be edited!'),
+        duration: const Duration(seconds: 2),
+        backgroundColor: Colors.blueAccent,
+      ),
+    );
   }
-  
+
   void _deleteQuote(int index) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('Quote can\'t be deleted!'),
+        duration: const Duration(seconds: 2),
+        backgroundColor: Colors.redAccent,
+      ),
+    );
   }
 
   @override
@@ -47,7 +59,6 @@ class _QuotePageState extends State<QuotePage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    
                     Text(
                       quotes[index],
                       style: const TextStyle(
@@ -59,21 +70,19 @@ class _QuotePageState extends State<QuotePage> {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
-
-                    
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconButton(
-                          onPressed: null, 
+                          onPressed: () => _editQuote(index),
                           icon: const Icon(Icons.edit, color: Colors.blue, size: 22),
-                          tooltip: 'Edit Quote (disabled)',
+                          tooltip: 'Edit Quote',
                         ),
                         const SizedBox(width: 10),
                         IconButton(
-                          onPressed: null, 
+                          onPressed: () => _deleteQuote(index),
                           icon: const Icon(Icons.delete, color: Colors.red, size: 22),
-                          tooltip: 'Delete Quote (disabled)',
+                          tooltip: 'Delete Quote',
                         ),
                       ],
                     ),
