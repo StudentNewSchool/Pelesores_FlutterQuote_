@@ -38,9 +38,14 @@ class _QuotePageState extends State<QuotePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Inspirational Quotes For Students'),
-        backgroundColor: Colors.deepPurple,
+        title: const Text ('Inspirational Quotes For Students'),
+        backgroundColor: const Color.fromARGB(255, 92, 89, 97),
         centerTitle: true,
+        titleTextStyle: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: Color.fromARGB(255, 0, 0, 0),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(12.0),
